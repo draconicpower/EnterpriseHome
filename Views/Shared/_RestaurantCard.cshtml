@@ -1,0 +1,32 @@
+@model BulkImportRestaurant.Models.Restaurant
+
+<div class="card h-100">
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.Name" style="height: 200px; object-fit: cover;">
+    }
+    else
+    {
+        <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center text-white" style="height: 200px;">
+            <span>No Image</span>
+        </div>
+    }
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <p class="card-text">@Model.Description</p>
+        }
+        @if (!string.IsNullOrEmpty(Model.Address))
+        {
+            <p class="card-text"><small class="text-muted"><i class="bi bi-geo-alt"></i> @Model.Address</small></p>
+        }
+        @if (!string.IsNullOrEmpty(Model.Phone))
+        {
+            <p class="card-text"><small class="text-muted"><i class="bi bi-telephone"></i> @Model.Phone</small></p>
+        }
+    </div>
+    <div class="card-footer">
+        <a asp-controller="Items" asp-action="Catalog" asp-route-type="menuitem" asp-route-restaurantId="@Model.Id" class="btn btn-primary btn-sm">View Menu</a>
+    </div>
+</div>

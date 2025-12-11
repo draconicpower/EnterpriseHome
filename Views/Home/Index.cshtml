@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Bulk Import Restaurant</h1>
+    <p class="lead">Import and manage restaurants and menu items efficiently.</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Bulk Import</h5>
+                <p class="card-text">Upload JSON files to import multiple restaurants and menu items at once.</p>
+                <a asp-controller="BulkImport" asp-action="Index" class="btn btn-primary">Start Import</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Browse Catalog</h5>
+                <p class="card-text">View approved restaurants and their menu items.</p>
+                <a asp-controller="Items" asp-action="Catalog" class="btn btn-primary">View Catalog</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Verification</h5>
+                <p class="card-text">Approve pending restaurants and menu items (login required).</p>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Items" asp-action="Verification" class="btn btn-primary">Verify Items</a>
+                }
+                else
+                {
+                    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary">Login to Verify</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

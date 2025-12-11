@@ -1,0 +1,142 @@
+@model List<BulkImportRestaurant.Models.IItemValidating>
+@{
+    ViewData["Title"] = "Catalog";
+    var viewMode = ViewBag.ViewMode as string ?? "card";
+    var isApprovalMode = viewMode == "approval";
+    var isSiteAdmin = ViewBag.IsSiteAdmin as bool? ?? false;
+}
+
+<h1>@(isApprovalMode ? "Pending Approvals" : "Catalog")</h1>
+
+@if (isApprovalMode)
+{
+    <div class="alert alert-info">
+        @if (isSiteAdmin)
+        {
+            <p><strong>Site Admin View:</strong> Approve pending restaurants below.</p>
+        }
+        else
+        {
+            <p><strong>Restaurant Owner View:</strong> Approve your pending items below.</p>
+        }
+    </div>
+}
+else
+{
+    <div class="mb-3">
+        <a asp-action="Catalog" asp-route-type="restaurant" asp-route-view="card" class="btn btn-outline-primary">Restaurants (Card View)</a>
+        <a asp-action="Catalog" asp-route-type="restaurant" asp-route-view="list" class="btn btn-outline-secondary">Restaurants (List View)</a>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        No items found.
+    </div>
+}
+else
+{
+    @if (isApprovalMode)
+    {
+        <form asp-action="Approve" method="post">
+            <div class="mb-3">
+                <button type="submit" class="btn btn-success">Approve Selected</button>
+            </div>
+            
+            @if (isSiteAdmin)
+            {
+                var restaurants = Model.OfType<BulkImportRestaurant.Models.Restaurant>().ToList();
+                @if (restaurants.Any())
+                {
+                    <h3>Pending Restaurants</h3>
+                    <input type="hidden" name="type" value="restaurant" />
+                    <div class="row">
+                        @foreach (var item in restaurants)
+                        {
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="ids" value="@item.ExternalId" id="item_@item.ExternalId">
+                                            <label class="form-check-label" for="item_@item.ExternalId">
+                                                @await Html.PartialAsync(item.GetCardPartial(), item)
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                var restaurants = Model.OfType<BulkImportRestaurant.Models.Restaurant>().ToList();
+                var menuItems = Model.OfType<BulkImportRestaurant.Models.MenuItem>().ToList();
+                
+                @if (restaurants.Any())
+                {
+                    <h3>Your Pending Restaurants</h3>
+                    <input type="hidden" name="type" value="restaurant" />
+                    <div class="row">
+                        @foreach (var item in restaurants)
+                        {
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="ids" value="@item.ExternalId" id="item_@item.ExternalId">
+                                            <label class="form-check-label" for="item_@item.ExternalId">
+                                                @await Html.PartialAsync(item.GetCardPartial(), item)
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                
+                @if (menuItems.Any())
+                {
+                    <h3>Pending Menu Items</h3>
+                    <input type="hidden" name="type" value="menuitem" />
+                    <div class="list-group">
+                        @foreach (var item in menuItems)
+                        {
+                            <div class="list-group-item">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="ids" value="@item.ExternalId" id="item_@item.ExternalId">
+                                    <label class="form-check-label" for="item_@item.ExternalId">
+                                        @await Html.PartialAsync(item.GetCardPartial(), item)
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            }
+        </form>
+    }
+    else if (viewMode == "card")
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-3">
+                    @await Html.PartialAsync(item.GetCardPartial(), item)
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var item in Model)
+            {
+                @await Html.PartialAsync(item.GetCardPartial(), item)
+            }
+        </div>
+    }
+}

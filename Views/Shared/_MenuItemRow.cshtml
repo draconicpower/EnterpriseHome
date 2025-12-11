@@ -1,0 +1,28 @@
+@model BulkImportRestaurant.Models.MenuItem
+
+<div class="list-group-item">
+    <div class="row align-items-center">
+        <div class="col-md-2">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" class="img-fluid rounded" alt="@Model.Title" style="max-height: 80px; object-fit: cover;">
+            }
+            else
+            {
+                <div class="bg-secondary rounded d-flex align-items-center justify-content-center text-white" style="height: 80px; width: 80px;">
+                    <span>No Image</span>
+                </div>
+            }
+        </div>
+        <div class="col-md-7">
+            <h5 class="mb-1">@Model.Title</h5>
+            @if (Model.Restaurant != null)
+            {
+                <p class="mb-1"><small class="text-muted">@Model.Restaurant.Name</small></p>
+            }
+        </div>
+        <div class="col-md-3 text-end">
+            <h4 class="mb-0">@Model.Currency @Model.Price.ToString("F2")</h4>
+        </div>
+    </div>
+</div>

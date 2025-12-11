@@ -1,0 +1,67 @@
+@model List<BulkImportRestaurant.Models.IItemValidating>
+@{
+    ViewData["Title"] = "Preview Import";
+}
+
+<h1>Preview Import Data</h1>
+
+<div class="alert alert-info">
+    <strong>Preview:</strong> The following items will be imported. Please download the ZIP file, replace the default images, and upload it back.
+</div>
+
+<div class="row mb-3">
+    <div class="col">
+        <a asp-action="DownloadZip" class="btn btn-success">Download ZIP with Default Images</a>
+    </div>
+</div>
+
+<h3>Items to Import (@Model.Count)</h3>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-3">
+            @if (item is BulkImportRestaurant.Models.Restaurant restaurant)
+            {
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <strong>Restaurant</strong>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">@restaurant.Name</h5>
+                        <p class="card-text">@restaurant.Description</p>
+                        <p><strong>ID:</strong> @restaurant.ExternalId</p>
+                        <p><strong>Owner:</strong> @restaurant.OwnerEmailAddress</p>
+                        <p><strong>Address:</strong> @restaurant.Address</p>
+                        <p><strong>Phone:</strong> @restaurant.Phone</p>
+                    </div>
+                </div>
+            }
+            else if (item is BulkImportRestaurant.Models.MenuItem menuItem)
+            {
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <strong>Menu Item</strong>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">@menuItem.Title</h5>
+                        <p><strong>ID:</strong> @menuItem.ExternalId</p>
+                        <p><strong>Price:</strong> @menuItem.Currency @menuItem.Price.ToString("F2")</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<hr />
+
+<h3>Upload Modified Images</h3>
+<form asp-action="Commit" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="imagesZip" class="form-label">Upload ZIP with Images</label>
+        <input class="form-control" type="file" id="imagesZip" name="imagesZip" accept=".zip">
+    </div>
+    <button type="submit" class="btn btn-primary">Commit to Database</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

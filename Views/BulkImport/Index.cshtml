@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Bulk Import";
+}
+
+<h1>Bulk Import Restaurants and Menu Items</h1>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4>Upload JSON File</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="BulkImport" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="jsonFile" class="form-label">JSON File</label>
+                        <input class="form-control" type="file" id="jsonFile" name="jsonFile" accept=".json">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="jsonContent" class="form-label">Or Paste JSON Content</label>
+                        <textarea class="form-control" id="jsonContent" name="jsonContent" rows="10"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Import & Preview</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Instructions</h5>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li>Upload or paste your JSON file</li>
+                    <li>Preview the data</li>
+                    <li>Download the ZIP with default images</li>
+                    <li>Replace images in the ZIP file</li>
+                    <li>Upload the modified ZIP</li>
+                    <li>Commit to save to database</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
